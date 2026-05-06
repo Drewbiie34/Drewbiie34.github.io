@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Destiny Taylor — Data Scientist & Biostatistician</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5f0e8;
+    --ink: #1a1410;
+    --teal: #2d6e6e;
+    --teal-light: #4a9e9e;
+    --teal-pale: #d4eaea;
+    --rust: #c4572a;
+    --rust-light: #e8845a;
+    --gold: #c9a84c;
+    --muted: #6b6560;
+    --border: #d9d0c0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(245,240,232,0.88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    color: var(--teal);
+    text-transform: uppercase;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+    text-decoration: none; color: var(--muted); transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--teal); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6rem 4rem 6rem 6rem;
+    position: relative; z-index: 2;
+  }
+
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    line-height: 1.05;
+    font-weight: 700;
+    color: var(--ink);
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--teal);
+  }
+
+  .hero-desc {
+    margin-top: 1.8rem;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--muted);
+    max-width: 420px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-cta {
+    display: flex; gap: 1rem; margin-top: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .btn {
+    display: inline-block; padding: 0.75rem 1.8rem;
+    font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+    font-family: 'DM Mono', monospace;
+    text-decoration: none; border: 1.5px solid; cursor: pointer;
+    transition: all 0.3s;
+  }
+  .btn-primary { background: var(--teal); color: var(--cream); border-color: var(--teal); }
+  .btn-primary:hover { background: var(--teal-light); border-color: var(--teal-light); }
+  .btn-outline { background: transparent; color: var(--teal); border-color: var(--teal); }
+  .btn-outline:hover { background: var(--teal-pale); }
+
+  .hero-right {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .hero-graphic {
+    position: relative;
+    width: 380px; height: 380px;
+    opacity: 0;
+    animation: fadeIn 1.2s 0.6s forwards;
+  }
+
+  .circle-outer {
+    position: absolute; inset: 0;
+    border: 1.5px solid var(--teal);
+    border-radius: 50%;
+    animation: spin 30s linear infinite;
+  }
+  .circle-outer::before {
+    content: '';
+    position: absolute; top: -6px; left: 50%; transform: translateX(-50%);
+    width: 10px; height: 10px;
+    background: var(--rust); border-radius: 50%;
+  }
+  .circle-mid {
+    position: absolute; inset: 40px;
+    border: 1px dashed var(--teal-light);
+    border-radius: 50%;
+    animation: spin 20s linear infinite reverse;
+  }
+  .circle-inner {
+    position: absolute; inset: 80px;
+    background: var(--teal-pale);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; text-align: center;
+  }
+  .circle-inner p {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    line-height: 1.6;
+    color: var(--teal);
+    letter-spacing: 0.05em;
+  }
+
+  .stat-badge {
+    position: absolute;
+    background: white;
+    border: 1px solid var(--border);
+    padding: 0.8rem 1.2rem;
+    box-shadow: 4px 4px 0 var(--teal-pale);
+  }
+  .stat-badge .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--teal);
+  }
+  .stat-badge .label {
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+  }
+  .badge-1 { top: 20px; right: -20px; }
+  .badge-2 { bottom: 60px; left: -30px; }
+  .badge-3 { top: 130px; right: -60px; }
+
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+    font-family: 'DM Mono', monospace; font-size: 0.65rem;
+    letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted);
+    opacity: 0; animation: fadeIn 1s 1.5s forwards;
+  }
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--teal), transparent);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 7rem 6rem; }
+  .section-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--rust); margin-bottom: 0.6rem;
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 700; line-height: 1.15;
+  }
+  h2 em { font-style: italic; color: var(--teal); }
+
+  /* ── ABOUT ── */
+  .about { background: white; }
+  .about-grid {
+    display: grid; grid-template-columns: 1.2fr 1fr;
+    gap: 6rem; align-items: start; margin-top: 4rem;
+  }
+  .about-text p {
+    font-size: 1.05rem; line-height: 1.85; color: var(--muted);
+    margin-bottom: 1.2rem;
+  }
+  .about-text strong { color: var(--ink); font-weight: 500; }
+  .interests {
+    display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem;
+  }
+  .interest-tag {
+    padding: 0.4rem 1rem;
+    font-family: 'DM Mono', monospace; font-size: 0.72rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    border: 1px solid var(--teal); color: var(--teal);
+    background: var(--teal-pale);
+  }
+
+  .about-stats { display: flex; flex-direction: column; gap: 1.5rem; }
+  .stat-row {
+    border-left: 3px solid var(--teal);
+    padding-left: 1.5rem;
+  }
+  .stat-row .big {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem; font-weight: 700; color: var(--teal); line-height: 1;
+  }
+  .stat-row .detail {
+    font-size: 0.85rem; color: var(--muted); margin-top: 0.3rem;
+  }
+
+  /* ── PROJECTS ── */
+  .projects { background: var(--cream); }
+  .projects-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2rem; margin-top: 4rem;
+  }
+
+  .project-card {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 2rem;
+    position: relative;
+    transition: transform 0.3s, box-shadow 0.3s;
+    overflow: hidden;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--teal);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s;
+  }
+  .project-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(45,110,110,0.12); }
+  .project-card:hover::before { transform: scaleX(1); }
+
+  .project-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem; font-weight: 700;
+    color: var(--teal-pale); line-height: 1;
+    margin-bottom: 1rem;
+  }
+  .project-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700; line-height: 1.3;
+    margin-bottom: 0.5rem; color: var(--ink);
+  }
+  .project-period {
+    font-family: 'DM Mono', monospace; font-size: 0.68rem;
+    letter-spacing: 0.1em; color: var(--rust); text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .project-desc {
+    font-size: 0.9rem; line-height: 1.7; color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tag {
+    font-family: 'DM Mono', monospace; font-size: 0.65rem;
+    letter-spacing: 0.08em; padding: 0.25rem 0.6rem;
+    background: var(--cream); color: var(--teal);
+    border: 1px solid var(--border);
+  }
+
+  /* ── EXPERIENCE ── */
+  .experience { background: var(--ink); color: var(--cream); }
+  .experience .section-tag { color: var(--rust-light); }
+  .experience h2 { color: var(--cream); }
+  .experience h2 em { color: var(--teal-light); }
+
+  .exp-list { margin-top: 4rem; display: flex; flex-direction: column; gap: 0; }
+  .exp-item {
+    display: grid; grid-template-columns: 220px 1fr;
+    gap: 3rem;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    transition: background 0.3s;
+  }
+  .exp-item:hover { background: rgba(255,255,255,0.02); }
+  .exp-meta {}
+  .exp-period {
+    font-family: 'DM Mono', monospace; font-size: 0.72rem;
+    letter-spacing: 0.1em; color: var(--teal-light); text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+  .exp-place {
+    font-size: 0.85rem; color: rgba(245,240,232,0.5);
+    line-height: 1.4;
+  }
+  .exp-role {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700; color: var(--cream);
+    margin-bottom: 0.6rem;
+  }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li {
+    font-size: 0.9rem; line-height: 1.7;
+    color: rgba(245,240,232,0.65);
+    padding-left: 1.2rem; position: relative; margin-bottom: 0.4rem;
+  }
+  .exp-bullets li::before {
+    content: '→';
+    position: absolute; left: 0; color: var(--teal-light);
+  }
+
+  /* ── SKILLS ── */
+  .skills { background: white; }
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem; margin-top: 4rem;
+  }
+  .skill-group {
+    padding: 1.8rem;
+    border: 1px solid var(--border);
+    background: var(--cream);
+  }
+  .skill-group-title {
+    font-family: 'DM Mono', monospace; font-size: 0.7rem;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--rust); margin-bottom: 1.2rem;
+  }
+  .skill-item {
+    display: flex; align-items: center; gap: 0.6rem;
+    font-size: 0.88rem; margin-bottom: 0.7rem; color: var(--ink);
+  }
+  .skill-dot { width: 6px; height: 6px; background: var(--teal); border-radius: 50%; flex-shrink: 0; }
+
+  /* ── EDUCATION ── */
+  .education { background: var(--cream); }
+  .edu-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2rem; margin-top: 4rem;
+  }
+  .edu-card {
+    padding: 2.5rem;
+    border: 1.5px solid var(--border);
+    background: white;
+    position: relative;
+  }
+  .edu-card.featured { border-color: var(--teal); }
+  .edu-card.featured::after {
+    content: 'Current';
+    position: absolute; top: 1.2rem; right: 1.2rem;
+    font-family: 'DM Mono', monospace; font-size: 0.62rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    background: var(--teal); color: white; padding: 0.2rem 0.6rem;
+  }
+  .edu-school {
+    font-family: 'DM Mono', monospace; font-size: 0.7rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--teal); margin-bottom: 0.8rem;
+  }
+  .edu-degree {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700; line-height: 1.3;
+    color: var(--ink); margin-bottom: 0.5rem;
+  }
+  .edu-detail {
+    font-size: 0.82rem; color: var(--muted);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ── CONTACT ── */
+  .contact {
+    background: var(--teal);
+    color: var(--cream);
+    text-align: center;
+    padding: 7rem 4rem;
+  }
+  .contact .section-tag { color: var(--rust-light); }
+  .contact h2 { color: var(--cream); }
+  .contact h2 em { color: var(--cream); font-style: italic; }
+  .contact-desc {
+    font-size: 1.05rem; color: rgba(245,240,232,0.75);
+    max-width: 480px; margin: 1.5rem auto 3rem;
+    line-height: 1.7;
+  }
+  .contact-links {
+    display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap;
+  }
+  .contact-link {
+    display: flex; align-items: center; gap: 0.6rem;
+    font-family: 'DM Mono', monospace; font-size: 0.8rem;
+    letter-spacing: 0.1em; color: var(--cream);
+    text-decoration: none; border-bottom: 1px solid rgba(245,240,232,0.4);
+    padding-bottom: 2px; transition: border-color 0.3s;
+  }
+  .contact-link:hover { border-color: var(--cream); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); color: rgba(245,240,232,0.4);
+    text-align: center; padding: 2rem;
+    font-family: 'DM Mono', monospace; font-size: 0.7rem;
+    letter-spacing: 0.1em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes scrollLine {
+    0%, 100% { opacity: 1; transform: scaleY(1); }
+    50% { opacity: 0.4; transform: scaleY(0.6); }
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+  .reveal-delay-5 { transition-delay: 0.5s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 4rem 2rem; }
+    .hero-right { display: none; }
+    section { padding: 4rem 2rem; }
+    .about-grid, .projects-grid, .skills-grid, .edu-grid { grid-template-columns: 1fr; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Destiny Taylor</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-tag">Data Scientist · Biostatistician · Researcher</div>
+    <h1>Turning <em>data</em><br>into insight.</h1>
+    <p class="hero-desc">
+      Dual master's candidate in Biostatistics (Duke) and Applied Mathematics & Statistics (NC A&T), with a passion for public health research, causal inference, and equitable data science.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-graphic">
+      <div class="circle-outer"></div>
+      <div class="circle-mid"></div>
+      <div class="circle-inner">
+        <p>R · Python<br>Bioinformatics<br>Biostatistics<br>Causal Inference</p>
+      </div>
+      <div class="stat-badge badge-1">
+        <div class="num">3.46</div>
+        <div class="label">GPA</div>
+      </div>
+      <div class="stat-badge badge-2">
+        <div class="num">4+</div>
+        <div class="label">Projects</div>
+      </div>
+      <div class="stat-badge badge-3">
+        <div class="num">100+</div>
+        <div class="label">Students Taught</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-tag">01 — About</div>
+  <h2>Bridging math,<br><em>medicine & meaning.</em></h2>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>
+        I'm a dual master's candidate at <strong>Duke University</strong> (Biostatistics) and <strong>NC A&T State University</strong> (Applied Mathematics & Statistics), with a B.A. in Psychology. This interdisciplinary background lets me approach data problems with both rigorous statistical thinking and a deep appreciation for human context.
+      </p>
+      <p>
+        My work spans public health, education, and clinical research — from analyzing HIV resistance patterns in children in <strong>Botswana</strong> to building interactive statistics curricula that make data science accessible to underrepresented students.
+      </p>
+      <p>
+        I believe the most meaningful data science lives at the intersection of technical rigor and real-world impact.
+      </p>
+      <div class="interests">
+        <span class="interest-tag">Causal Inference</span>
+        <span class="interest-tag">HIV/AIDS Research</span>
+        <span class="interest-tag">Neurodivergence</span>
+        <span class="interest-tag">Public Health Equity</span>
+        <span class="interest-tag">LGBTQ+ Healthcare</span>
+        <span class="interest-tag">Bioinformatics</span>
+      </div>
+    </div>
+    <div class="about-stats reveal reveal-delay-2">
+      <div class="stat-row">
+        <div class="big">2</div>
+        <div class="detail">Master's degrees in progress — Biostatistics & Applied Math/Statistics</div>
+      </div>
+      <div class="stat-row">
+        <div class="big">3</div>
+        <div class="detail">Research publications and co-authorships</div>
+      </div>
+      <div class="stat-row">
+        <div class="big">100+</div>
+        <div class="detail">Students taught R and Python through virtual labs</div>
+      </div>
+      <div class="stat-row">
+        <div class="big">5+</div>
+        <div class="detail">Years spanning research, teaching, and clinical practice</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div class="section-tag">02 — Projects</div>
+  <h2>Work that<br><em>makes a difference.</em></h2>
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="project-num">01</div>
+      <div class="project-title">Nasopharyngeal Resistome Analysis: Botswana</div>
+      <div class="project-period">2025 · Duke University / CFAR</div>
+      <p class="project-desc">Analyzed shotgun metagenomic data comparing antimicrobial resistance profiles between healthy children and children living with HIV in Botswana. Applied bioinformatics and statistical tools to identify microbial resistance patterns with public health implications.</p>
+      <div class="project-tags">
+        <span class="tag">Bioinformatics</span>
+        <span class="tag">R</span>
+        <span class="tag">Metagenomics</span>
+        <span class="tag">Data Visualization</span>
+        <span class="tag">GitHub</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal reveal-delay-1">
+      <div class="project-num">02</div>
+      <div class="project-title">Predictive Models for Veterans' PTSD</div>
+      <div class="project-period">Aug 2023 – Apr 2024 · Co-Author</div>
+      <p class="project-desc">Co-authored research applying machine learning to predict PTSD risk in veterans using socioeconomic and behavioral risk factors. Applied SMOTE for class balancing and used logistic regression and decision trees to identify key predictors.</p>
+      <div class="project-tags">
+        <span class="tag">Python</span>
+        <span class="tag">Machine Learning</span>
+        <span class="tag">SMOTE</span>
+        <span class="tag">Logistic Regression</span>
+        <span class="tag">Decision Trees</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal reveal-delay-2">
+      <div class="project-num">03</div>
+      <div class="project-title">C3ADS: Algebra & Calculus with Data Science</div>
+      <div class="project-period">Oct 2025 – Present · Instructional Computing</div>
+      <p class="project-desc">Developing interactive Jupyter Notebook labs that integrate College Algebra and Calculus with applied data science concepts. Built dynamic visualizations, auto-graded assessments, and mastery-based feedback using ipywidgets and nbgrader.</p>
+      <div class="project-tags">
+        <span class="tag">Python</span>
+        <span class="tag">Jupyter</span>
+        <span class="tag">ipywidgets</span>
+        <span class="tag">nbgrader</span>
+        <span class="tag">JupyterHub</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal reveal-delay-3">
+      <div class="project-num">04</div>
+      <div class="project-title">Intro to Statistics Interactive Workbook</div>
+      <div class="project-period">Aug – Oct 2025 · Open-Source Collaboration</div>
+      <p class="project-desc">Collaborated with a research team to build an open-source interactive statistics workbook using R, Bookdown, and Shiny. Created dynamic labs for hands-on data exploration and worked with educators to ensure accessibility and curriculum alignment.</p>
+      <div class="project-tags">
+        <span class="tag">R</span>
+        <span class="tag">Shiny</span>
+        <span class="tag">Bookdown</span>
+        <span class="tag">Open Source</span>
+        <span class="tag">Education</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal reveal-delay-4">
+      <div class="project-num">05</div>
+      <div class="project-title">LGBTQ+ Health Access & Discrimination Research</div>
+      <div class="project-period">Sep 2023 – May 2025 · NC A&T</div>
+      <p class="project-desc">Research under Dr. Khalaf examining healthcare access and utilization among LGBTQ individuals. Focused on identifying discriminatory practices and their impact on healthcare engagement, with the goal of reducing stigma and informing policy change.</p>
+      <div class="project-tags">
+        <span class="tag">Health Equity</span>
+        <span class="tag">Survey Analysis</span>
+        <span class="tag">Research Design</span>
+        <span class="tag">R</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal reveal-delay-5" style="border: 1.5px dashed var(--border); background: transparent; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; min-height: 280px;">
+      <div style="font-family:'Playfair Display',serif; font-size:2.5rem; color:var(--border); margin-bottom:1rem;">+</div>
+      <p style="font-family:'DM Mono',monospace; font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted);">More coming soon</p>
+      <p style="font-size:0.85rem; color:var(--muted); margin-top:0.5rem;">GitHub has the latest</p>
+      <a href="https://github.com" class="btn btn-outline" style="margin-top:1.5rem; font-size:0.7rem;">View GitHub</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="section-tag">03 — Experience</div>
+  <h2>Where I've<br><em>made an impact.</em></h2>
+  <div class="exp-list">
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-period">Aug 2024 – Present</div>
+        <div class="exp-place">North Carolina A&T State University · Greensboro, NC</div>
+      </div>
+      <div>
+        <div class="exp-role">Graduate Teaching Assistant — Statistics & Probability</div>
+        <ul class="exp-bullets">
+          <li>Conducted help sessions reinforcing core statistics concepts and guided students through data science projects</li>
+          <li>Led virtual labs for 100+ students, teaching introductory R and Python programming</li>
+          <li>Proctored and graded exams, providing timely and accurate academic feedback</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item reveal reveal-delay-1">
+      <div class="exp-meta">
+        <div class="exp-period">May 2025 – Jul 2025</div>
+        <div class="exp-place">Duke University · Durham, NC</div>
+      </div>
+      <div>
+        <div class="exp-role">Quantitative Research Intern — Center for AIDS Research</div>
+        <ul class="exp-bullets">
+          <li>Analyzed shotgun metagenomic data on nasopharyngeal resistome profiles across child populations in Botswana</li>
+          <li>Applied bioinformatics and statistical methods to identify microbial resistance patterns</li>
+          <li>Contributed to data cleaning, visualization, and interpretation for public health insights</li>
+          <li>Implemented reproducible workflows with version control using GitHub</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item reveal reveal-delay-2">
+      <div class="exp-meta">
+        <div class="exp-period">Sep 2023 – May 2025</div>
+        <div class="exp-place">North Carolina A&T State University</div>
+      </div>
+      <div>
+        <div class="exp-role">Research Assistant — Health Equity Lab</div>
+        <ul class="exp-bullets">
+          <li>Conducted research on healthcare access and utilization among LGBTQ individuals under Dr. Khalaf</li>
+          <li>Investigated discriminatory practices in healthcare settings to inform stigma-reduction strategies</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item reveal reveal-delay-3">
+      <div class="exp-meta">
+        <div class="exp-period">May 2024 – Aug 2024</div>
+        <div class="exp-place">ABS Kids</div>
+      </div>
+      <div>
+        <div class="exp-role">Behavioral Technician</div>
+        <ul class="exp-bullets">
+          <li>Delivered ABA therapy to children with autism, supporting skill development in communication and daily living</li>
+          <li>Collaborated with families and clinical teams to reinforce therapeutic consistency across environments</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <div class="section-tag">04 — Skills</div>
+  <h2>Tools of<br><em>the craft.</em></h2>
+  <div class="skills-grid">
+    <div class="skill-group reveal">
+      <div class="skill-group-title">Languages</div>
+      <div class="skill-item"><span class="skill-dot"></span>R (Proficient)</div>
+      <div class="skill-item"><span class="skill-dot"></span>Python</div>
+      <div class="skill-item"><span class="skill-dot"></span>R Shiny</div>
+      <div class="skill-item"><span class="skill-dot"></span>SQL (Basics)</div>
+    </div>
+    <div class="skill-group reveal reveal-delay-1">
+      <div class="skill-group-title">Statistical Methods</div>
+      <div class="skill-item"><span class="skill-dot"></span>Predictive Modeling</div>
+      <div class="skill-item"><span class="skill-dot"></span>Statistical Inference</div>
+      <div class="skill-item"><span class="skill-dot"></span>Causal Inference</div>
+      <div class="skill-item"><span class="skill-dot"></span>Data Wrangling</div>
+    </div>
+    <div class="skill-group reveal reveal-delay-2">
+      <div class="skill-group-title">Tools & Platforms</div>
+      <div class="skill-item"><span class="skill-dot"></span>GitHub / Git</div>
+      <div class="skill-item"><span class="skill-dot"></span>Jupyter / JupyterHub</div>
+      <div class="skill-item"><span class="skill-dot"></span>Bookdown</div>
+      <div class="skill-item"><span class="skill-dot"></span>nbgrader</div>
+    </div>
+    <div class="skill-group reveal reveal-delay-3">
+      <div class="skill-group-title">Expertise</div>
+      <div class="skill-item"><span class="skill-dot"></span>Bioinformatics</div>
+      <div class="skill-item"><span class="skill-dot"></span>Research & Analysis</div>
+      <div class="skill-item"><span class="skill-dot"></span>Tutoring & Mentoring</div>
+      <div class="skill-item"><span class="skill-dot"></span>ABA Therapy</div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="education" id="education">
+  <div class="section-tag">05 — Education</div>
+  <h2>Building<br><em>the foundation.</em></h2>
+  <div class="edu-grid">
+    <div class="edu-card featured reveal">
+      <div class="edu-school">Duke University · Durham, NC</div>
+      <div class="edu-degree">Master of Science<br>Biostatistics</div>
+      <div class="edu-detail">Expected May 2026</div>
+    </div>
+    <div class="edu-card featured reveal reveal-delay-1">
+      <div class="edu-school">NC A&T State University · Greensboro, NC</div>
+      <div class="edu-degree">Master of Science<br>Applied Math & Statistics</div>
+      <div class="edu-detail">Expected May 2026</div>
+    </div>
+    <div class="edu-card reveal reveal-delay-2">
+      <div class="edu-school">NC A&T State University · Greensboro, NC</div>
+      <div class="edu-degree">Bachelor of Arts<br>Psychology</div>
+      <div class="edu-detail">GPA: 3.46 · Graduated May 2024</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-tag">06 — Contact</div>
+  <h2>Let's <em>connect.</em></h2>
+  <p class="contact-desc">
+    Whether you're looking to collaborate on research, discuss data science opportunities, or just say hello — I'd love to hear from you.
+  </p>
+  <div class="contact-links">
+    <a href="mailto:dktaylor1@aggies.ncat.edu" class="contact-link">✉ dktaylor1@aggies.ncat.edu</a>
+    <a href="tel:8439923850" class="contact-link">☎ 843-992-3850</a>
+    <a href="https://www.linkedin.com/in/drew-taylor-a056031ba/" target="_blank" class="contact-link">↗ LinkedIn</a>
+    <a href="https://app.joinhandshake.com/profiles/taylor_destiny" target="_blank" class="contact-link">↗ Handshake</a>
+  </div>
+</section>
+
+<footer>
+  © 2026 Destiny Taylor · Built with purpose.
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
